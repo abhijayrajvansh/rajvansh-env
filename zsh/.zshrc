@@ -854,19 +854,19 @@ alias show-contabo-creds='cat /Users/abhijayrajvansh/private-env/contabo/vps-log
 alias show-vahaana-aws='cat /Users/abhijayrajvansh/private-env/vahaana/aws-creds.txt'
 alias show-linear-key='cat /Users/abhijayrajvansh/private-env/linear/linear-login-key.txt'
 
-createTreeContext() {
-  # Create .github directory if it doesn't exist
-  mkdir -p .github
-  
-  # Remove the file if it exists (no error if it doesn't exist)
-  rm -f .github/workspace-repo-structure-context.md
-  
-  echo '## Current Repository Tree Structure' > .github/workspace-repo-structure-context.md
-  tree . --gitignore >> .github/workspace-repo-structure-context.md
+create-repo-tree-context() {
+  # Write the tree file in the folder where the command is run
+  local out="workspace-repo-structure-context.md"
+
+  rm -f "$out"
+
+  echo '## Current Repository Tree Structure' > "$out"
+  tree . --gitignore -I "$out" >> "$out"
 }
 
-alias update-tree-context='createTreeContext'
-alias utc='createTreeContext'
+alias update-tree-context='create-repo-tree-context'
+alias utc='create-repo-tree-context'
+
 alias add-github-copilot-config='gcl_here https://github.com/abhijayrajvansh/github-copilot-config && zsh init.sh && utc'
 
 
