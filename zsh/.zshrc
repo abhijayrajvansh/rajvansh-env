@@ -876,6 +876,7 @@ create-repo-context-tree() {
 EOF2
 }
 
+alias ctc='create-repo-context-tree'
 alias update-tree-context='create-repo-context-tree'
 alias utc='create-repo-context-tree'
 
