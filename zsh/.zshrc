@@ -858,7 +858,8 @@ create-repo-context-tree() {
   # Write the tree file in the folder where the command is run
   local out="workspace-context-tree.md"
 
-  rm -f "$out"
+  # Remove the current tree file and files left by older versions of this command
+  rm -f "$out" workspace-repo-structure-context.md .github/workspace-repo-structure-context.md
 
   echo '## Current Repository Tree Structure' > "$out"
   tree . --gitignore -I "$out" >> "$out"
@@ -877,6 +878,15 @@ EOF2
 
 alias update-tree-context='create-repo-context-tree'
 alias utc='create-repo-context-tree'
+
+# Delete the tree file (and old-named copies) without making a new one
+remove-repo-context-tree() {
+  rm -f workspace-context-tree.md workspace-repo-structure-context.md .github/workspace-repo-structure-context.md
+  echo "Removed context tree files from $PWD"
+}
+
+alias remove-tree-context='remove-repo-context-tree'
+alias rtc='remove-repo-context-tree'
 
 alias add-github-copilot-config='gcl_here https://github.com/abhijayrajvansh/github-copilot-config && zsh init.sh && utc'
 
