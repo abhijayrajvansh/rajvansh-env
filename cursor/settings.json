@@ -31,4 +31,6 @@
         "plaintext",
         "json"
     ],
+    "workbench.colorTheme": "Default Light+",
+    "git.openRepositoryInParentFolders": "never",
 }

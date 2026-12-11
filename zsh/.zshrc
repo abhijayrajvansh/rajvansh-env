@@ -1,3 +1,4 @@
+export PATH="/Users/abhijayrajvansh/.openclaw/bin:$PATH"
 # author: https://abhijayrajvansh.com
 
 # ============================================================================
@@ -733,6 +734,7 @@ alias uptut='cd /Users/abhijayrajvansh/Desktop/uptut/'
 alias brackets='cd /Users/abhijayrajvansh/Desktop/brackets/'
 alias las-vegas-logistics='cd /Users/abhijayrajvansh/Desktop/brackets/las-vegas-logistics'
 alias hsm='cd /Users/abhijayrajvansh/Desktop/projects/hsm'
+alias semac='cd /Users/abhijayrajvansh/Desktop/semac'
 
 
 # codex
@@ -1026,3 +1028,10 @@ alias rgm='rent-gpu -m'
 
 # comfyui
 alias comfyui-outputs='open /Users/abhijayrajvansh/Desktop/projects/image-gen-on-mac/ComfyUI/output'
+
+# bun completions
+[ -s "/Users/abhijayrajvansh/.bun/_bun" ] && source "/Users/abhijayrajvansh/.bun/_bun"
+
+# bun
+export BUN_INSTALL="$HOME/.bun"
+export PATH="$BUN_INSTALL/bin:$PATH"

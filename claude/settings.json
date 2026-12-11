@@ -39,7 +39,17 @@
   "enabledPlugins": {
     "superpowers@claude-plugins-official": true,
     "playwright@claude-plugins-official": true,
-    "swift-lsp@claude-plugins-official": true
+    "swift-lsp@claude-plugins-official": true,
+    "delivery@claudeai-organization-library": true,
+    "repo-indexer@repo-indexer": true
+  },
+  "extraKnownMarketplaces": {
+    "repo-indexer": {
+      "source": {
+        "source": "github",
+        "repo": "jyshnkr/repo-indexer"
+      }
+    }
   },
   "modelSettings": {
     "claude-opus-5-5": {
