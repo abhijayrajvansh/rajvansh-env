@@ -854,18 +854,29 @@ alias show-contabo-creds='cat /Users/abhijayrajvansh/private-env/contabo/vps-log
 alias show-vahaana-aws='cat /Users/abhijayrajvansh/private-env/vahaana/aws-creds.txt'
 alias show-linear-key='cat /Users/abhijayrajvansh/private-env/linear/linear-login-key.txt'
 
-create-repo-tree-context() {
+create-repo-context-tree() {
   # Write the tree file in the folder where the command is run
-  local out="workspace-repo-structure-context.md"
+  local out="workspace-context-tree.md"
 
   rm -f "$out"
 
   echo '## Current Repository Tree Structure' > "$out"
   tree . --gitignore -I "$out" >> "$out"
+
+  echo "Created $out at $PWD/$out"
+  echo ""
+  echo "Paste this into CLAUDE.md or AGENTS.md:"
+  echo ""
+  cat <<EOF2
+## Repository structure
+- \`$out\` in the repo root has the current folder and file tree (gitignored files left out).
+- Read it first to find where things live before searching the codebase.
+- It can go stale. Run \`utc\` in the repo root to regenerate it after adding, moving or deleting files.
+EOF2
 }
 
-alias update-tree-context='create-repo-tree-context'
-alias utc='create-repo-tree-context'
+alias update-tree-context='create-repo-context-tree'
+alias utc='create-repo-context-tree'
 
 alias add-github-copilot-config='gcl_here https://github.com/abhijayrajvansh/github-copilot-config && zsh init.sh && utc'
 
